@@ -3,6 +3,7 @@ import { ciroAbi } from "../../packages/api/src/abi.js";
 import { api } from "./api.js";
 import { esc, feeLine, feeOf, foldedText, formatFee, formatUnits, parseHuman, receiptCsv, shortAddress, shortHash, when } from "./format.js";
 import { FAUCET_TREASURY, faucetEmptyHtml } from "./faucet-fallback.js";
+import { browserTimeZone, greetingForHour, localTimeLabel } from "./local-time.js";
 import { payDecision } from "./pay-state.js";
 import {
   apiUrl,
@@ -1119,12 +1120,24 @@ export function bindStart(go) {
 
 /* Signed in */
 
+function dashboardWelcome() {
+  const now = new Date();
+  const name = session.payee?.registered ? session.payee.name : "there";
+  const timeZone = browserTimeZone();
+  return `<div class="page-head dashboard-welcome">
+    <p class="bracket">[ Your local time ]</p>
+    <h2 class="h2">${esc(greetingForHour(now.getHours()))}, ${esc(name)}.</h2>
+    <p class="lede">It’s ${esc(localTimeLabel(now, timeZone))} in ${esc(timeZone)}.</p>
+  </div>`;
+}
+
 export async function dashboard() {
   const invoices = await myInvoices();
   const open = invoices.filter((invoice) => invoice.status === "open");
   const paid = invoices.filter((invoice) => invoice.status === "paid").slice(0, 3);
   const latest = open[0];
   return frame(`
+    ${dashboardWelcome()}
     <div class="card quick">
       ${latest
         ? `<button type="button" id="copy-latest" data-id="${esc(latest.id)}">

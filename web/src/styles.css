@@ -953,6 +953,7 @@ a.row:hover { background: var(--surface-inset); }
 .page-head { margin: 4px 0 24px; }
 .page-head .h2 { margin-top: 10px; }
 .page-head .lede { margin-top: 10px; max-width: 60ch; }
+.dashboard-welcome { margin-bottom: 32px; }
 .section-title { margin: 40px 0 16px; }
 .section-title:first-child { margin-top: 0; }
 .section-title .bracket { margin-bottom: 10px; }
