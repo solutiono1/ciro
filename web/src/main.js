@@ -68,6 +68,35 @@ async function go() {
   let path = (location.hash.replace(/^#/, "") || "/").split("?")[0];
   let parts = path.split("/").filter(Boolean);
   try {
+    // These pages do not need wallet or API state. Rendering them immediately
+    // keeps the public navigation responsive, even when a wallet is slow.
+    if (path === "/" || path === "" || path === "how" || path === "faq") {
+      draw(landing());
+      bindLanding();
+      if (path === "how" || path === "faq") {
+        document.querySelector(`#${path}`)?.scrollIntoView({ block: "start" });
+      }
+      return;
+    }
+    if (path === "/ops" || path === "/stats" || path === "/names") {
+      location.hash = "#/";
+      return;
+    }
+    if (path === "/docs") {
+      // The docs page has a "start the API" state, so a slow API must not block
+      // the public page from rendering.
+      ensureMeta().catch(() => {});
+      draw(docsPage());
+      bindDocs();
+      return;
+    }
+    if (path === "/developers") {
+      ensureMeta().catch(() => {});
+      draw(developersPage(apiUrl(), rpcUrl()));
+      bindDevelopers(go);
+      return;
+    }
+
     await refreshWallet();
     if (mine !== ticket) return;
     if (path === "/demo") {
@@ -90,46 +119,34 @@ async function go() {
       draw(await historyPage());
       return;
     }
-    if (session.account) await loadPayee();
+
+    // A disconnected visitor only needs the onboarding markup. Do not make
+    // them wait for metadata that is not used until they connect a wallet.
+    if (path === "/start" && !session.account) {
+      const html = await startPage();
+      if (mine !== ticket) return;
+      draw(html);
+      bindStart(go);
+      return;
+    }
+
+    // The account record and deployment metadata come from separate services.
+    // Fetching them together removes an avoidable serial wait before app pages.
+    await Promise.all([
+      session.account ? loadPayee() : Promise.resolve(),
+      parts[0] !== undefined && path !== "/" ? ensureMeta() : Promise.resolve(),
+    ]);
     if (mine !== ticket) return;
-    if (path === "/docs") {
-      // The docs page has a "start the API" state, so a slow API must not block
-      // the public page from rendering.
-      ensureMeta().catch(() => {});
-      draw(docsPage());
-      bindDocs();
-      return;
-    }
-    // Keep old public bookmarks from leading into onboarding now that those
-    // routes no longer exist.
-    if (path === "/ops" || path === "/stats" || path === "/names") {
-      location.hash = "#/";
-      return;
-    }
-    if (path === "/developers") {
-      ensureMeta().catch(() => {});
-      draw(developersPage(apiUrl(), rpcUrl()));
-      bindDevelopers(go);
-      return;
-    }
-    if (parts[0] !== undefined && path !== "/") await ensureMeta();
-    if (mine !== ticket) return;
-    if (path === "how" || path === "faq") {
-      draw(landing());
-      bindLanding();
-      document.querySelector(`#${path}`)?.scrollIntoView({ block: "start" });
-      return;
-    }
-    if (path === "/" || path === "") {
-      draw(landing());
-      bindLanding();
-      return;
-    }
     if (path === "/start") {
       const html = await startPage();
       if (mine !== ticket) return;
       if (html == null) {
-        location.hash = "#/dashboard";
+        // A connected, registered user used to enter /start, then trigger a
+        // second complete route pass for /dashboard. Replace the URL and
+        // render the dashboard in this same pass instead.
+        history.replaceState(null, "", "#/dashboard");
+        draw(await dashboard());
+        bindCopy();
         return;
       }
       draw(html);
