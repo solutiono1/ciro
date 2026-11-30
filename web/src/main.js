@@ -106,6 +106,12 @@ async function go() {
       bindDocs();
       return;
     }
+    // The Control Room, stats, and name directory are bundled but offline for
+    // the retake. Send old bookmarks home instead of into onboarding.
+    if (path === "/ops" || path === "/stats" || path === "/names") {
+      location.hash = "#/";
+      return;
+    }
     if (path === "/developers") {
       ensureMeta().catch(() => {});
       draw(developersPage(apiUrl(), rpcUrl()));
