@@ -380,7 +380,7 @@ function faq() {
       <h2 class="h2" id="faq-title">Questions before the first invoice.</h2>
     </div>
     <div class="faq-list card">
-      ${FAQ.map(([q, a], index) => `<details class="faq-item"${index === 0 ? " open" : ""}>
+      ${FAQ.map(([q, a]) => `<details class="faq-item">
         <summary><span>${q}</span><span class="faq-mark" aria-hidden="true"></span></summary>
         <div class="faq-a"><p>${a}</p></div>
       </details>`).join("")}
@@ -545,6 +545,15 @@ export function bindLanding() {
   for (const trigger of document.querySelectorAll("[data-scroll]")) {
     trigger.addEventListener("click", () => {
       document.querySelector(`#${trigger.dataset.scroll}`)?.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+  }
+  const faqItems = [...document.querySelectorAll(".faq-item")];
+  for (const item of faqItems) {
+    item.addEventListener("toggle", () => {
+      if (!item.open) return;
+      for (const other of faqItems) {
+        if (other !== item) other.open = false;
+      }
     });
   }
   // The supplied clip is the whole visual. It is visible with its poster from

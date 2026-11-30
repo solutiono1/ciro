@@ -34,9 +34,14 @@ test("the public pages hold together at both sizes", async () => {
     assert.equal(await page.locator(".step-icon").count(), 3);
     assert.equal(await overflows(page), false);
 
-    const faq = page.locator(".faq-item").nth(1);
-    await faq.locator("summary").click();
-    assert.equal(await faq.getAttribute("open"), "");
+    const firstFaq = page.locator(".faq-item").first();
+    const secondFaq = page.locator(".faq-item").nth(1);
+    assert.equal(await firstFaq.getAttribute("open"), null);
+    await firstFaq.locator("summary").click();
+    assert.equal(await firstFaq.getAttribute("open"), "");
+    await secondFaq.locator("summary").click();
+    assert.equal(await secondFaq.getAttribute("open"), "");
+    assert.equal(await firstFaq.getAttribute("open"), null);
 
     // The why-section photos cycle with one progress dot per image.
     assert.equal(await page.locator(".slide-dot").count(), 5);
