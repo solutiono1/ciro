@@ -4,10 +4,6 @@ The demo has two layers: a silent recording of the real site and a separate
 voiceover. Both use the same seven-scene timeline in
 `scripts/demo-timeline.mjs`, so the scene boundaries line up in the edit.
 
-The recording scripts are kept locally and are **not committed**. The final
-video is the deliverable. If the timeline or recorder is needed again, restore
-it from the local working copy.
-
 ## 1. Voiceover
 
 ```bash
@@ -44,9 +40,7 @@ build when the edge is slow. The API and chain stay live either way:
   **Elena Rossi**, creates a **0.2 tUSD8** invoice, switches to the payer, types
   the close name **Elena Rossa** and shows no pay button, then types the exact
   name, pays, and opens the verified receipt.
-- The final scene shows the public developers page. The Control Room stats and
-  the public name directory are no longer linked from the public site; the
-  recorded video keeps the historical frames.
+- The final scene shows the public developers page.
 
 Outputs:
 

@@ -80,15 +80,10 @@ the cheap part. The missing record and the wrong-name risk are the product.
 - **Web app:** landing, onboarding, register with live name availability and
   suggestions, create invoice, public pay link, close-name refusal, exact-name
   pay, receipt, wallet, history, profile, settings, developers/docs.
-- **Control Room (bundled, not public):** the stats, name directory, and
-  operations console are kept in the repo for the next build but disconnected
-  from the public site. Their endpoints require `CIRO_ADMIN_TOKEN`; without the
-  secret they return 404. The public app links to none of them.
 - **HTTP API:** reads and unsigned transactions, plus the public
   `/v1/names/check` availability check. The invoice API holds no key and no
   invoice database. A separate `/v1/faucet` endpoint sends fixed testnet
-  tUSD8/tQDAY from a dedicated treasury. `/v1/names`, `/v1/stats`, and
-  `/v1/diagnostics` are admin-only.
+  tUSD8/tQDAY from a dedicated treasury.
 - **CLI:** `@getciro/cli@0.1.2`, signs locally with a key file the operator owns.
 - **MCP:** `@getciro/mcp@0.1.0`, four tools (`ciro_check`,
   `ciro_prepare_invoice`, `ciro_prepare_pay`, `ciro_receipt`). It prepares; it
@@ -255,9 +250,8 @@ You do not need an account, an API key, or real money.
    `Verified on chain`.
 6. Read the same invoice at `/api/v1/invoices/<id>` and the receipt at
    `/api/v1/receipts/<id>`; there is no key.
-7. The public Control Room is intentionally offline in this build. The name
-   availability check still runs during registration, and the API metadata is
-   at `/api/v1/meta`.
+7. The name availability check runs during registration, and the API metadata
+   is at `/api/v1/meta`.
 
 To create your own invoice, connect a wallet, register a name (a claimed name
 shows available suggestions), create an invoice, and open its link in a second
@@ -338,8 +332,6 @@ Key-material note: the repository has no real keys, `.env` files, or API keys. T
 
 ## What is next
 
-The Control Room, name directory, and operations console are bundled but
-disconnected from the public build; they return when the admin-only version is
-ready. The v2 plan covers on-chain name uniqueness, account deletion, pause and
+The v2 plan covers on-chain name uniqueness, account deletion, pause and
 suspension, the contract v2 items, the indexer, the fee, and the mainnet path:
 [docs/product/V2_PLAN.md](../product/V2_PLAN.md).

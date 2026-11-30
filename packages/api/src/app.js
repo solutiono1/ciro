@@ -21,8 +21,7 @@ import {
   txBody,
 } from "./chain.js";
 import { ApiError } from "./errors.js";
-import { computeDiagnostics, computeStats } from "./insights.js";
-import { checkName, nameList } from "./names.js";
+import { checkName } from "./names.js";
 import { isoFromSeconds } from "./summary.js";
 import { feeOf, formatFee, formatUnits, parseBaseUnits } from "../../shared/src/money.js";
 import { isEmptyName } from "../../shared/src/normalize.js";
@@ -69,23 +68,8 @@ export function parseBody(text) {
 
 // Used by the Node server and the Cloudflare Pages Function. Both pass an
 // already parsed JSON object, so the core never touches a Node request.
-//
-// The Control Room, name directory, stats, and diagnostics are bundled but
-// disconnected from the public build. They require CIRO_ADMIN_TOKEN. Without
-// the secret the routes return 404, so a public deployment cannot expose them
-// by accident. Registration uses /v1/names/check, which stays public.
-const ADMIN_PATHS = new Set(["/v1/names", "/v1/stats", "/v1/diagnostics"]);
-
-function requireAdmin(env, headers) {
-  const token = env?.CIRO_ADMIN_TOKEN;
-  if (!token) throw new ApiError(404, "not_found");
-  const header = typeof headers?.get === "function" ? headers.get("authorization") : headers?.authorization;
-  if (header !== `Bearer ${token}`) throw new ApiError(401, "unauthorized");
-}
-
-export async function handleRequest(state, method, path, body, env = null, headers = null) {
+export async function handleRequest(state, method, path, body, env = null) {
   try {
-    if (ADMIN_PATHS.has(path)) requireAdmin(env, headers);
     return await dispatch(method, path, state, body, env);
   } catch (err) {
     if (err instanceof ApiError) {
@@ -105,10 +89,7 @@ async function dispatch(method, path, state, body, env) {
   const payee = path.match(/^\/v1\/payees\/(0x[0-9a-fA-F]{40})$/);
 
   if (method === "GET" && path === "/v1/meta") return { status: 200, body: await publicMeta(state) };
-  if (method === "GET" && path === "/v1/names") return { status: 200, body: await nameList(state) };
   if (method === "POST" && path === "/v1/names/check") return postNameCheck(state, body);
-  if (method === "GET" && path === "/v1/stats") return { status: 200, body: await computeStats(state, env) };
-  if (method === "GET" && path === "/v1/diagnostics") return { status: 200, body: await computeDiagnostics(state, env) };
   if (method === "GET" && invoice) return getOneInvoice(state, parseId(invoice[1]));
   if (method === "POST" && invoiceCheck) return postInvoiceCheck(state, parseId(invoiceCheck[1]), body);
   if (method === "GET" && receipt) return getReceipt(state, parseId(receipt[1]));

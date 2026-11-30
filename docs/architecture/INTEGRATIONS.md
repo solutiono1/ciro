@@ -29,12 +29,7 @@ Public:
 - `POST /v1/invoices/:id/check` `{ "name": "Elena Rossi" }` against the snapshot locked on that invoice. `pay` uses the snapshot. This route exists so a client can refuse the right name.
 - `GET /v1/payees/:address` → `{ "address", "registered", "name" }`. The name is public by design.
 - `GET /v1/payees/:address/invoices` — at most 100 invoices, with `truncated` if there are more.
-- `GET /v1/names` — admin only (`Authorization: Bearer $CIRO_ADMIN_TOKEN`). Every current name read from `Registered` events, with the folded name and registration time. No database. The public name page is disconnected.
-- `POST /v1/names/check` `{ "name", "address"? }` → `{ "folded", "available", "owner", "ownedByYou", "suggestions" }`. Public; the app uses this before a registration.
-- `GET /v1/stats` — admin only. Paid volume, invoice counts and conversion, time to pay, fee and take rate, users, faucet state, API telemetry, chain head, and indexer lag.
-- `GET /v1/diagnostics` — admin only. Live checks for the API config, RPC, contract, token, explorer, faucet, index, and telemetry, each with a safe fix. No secrets.
-
-The three admin routes return 404 when `CIRO_ADMIN_TOKEN` is not set, so a public deployment does not expose the bundled Control Room by accident.
+- `POST /v1/names/check` `{ "name", "address"? }` → `{ "folded", "available", "owner", "ownedByYou", "suggestions" }`. The app uses this before a registration.
 
 Prepare, unsigned:
 

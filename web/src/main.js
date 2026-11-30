@@ -5,15 +5,12 @@ import {
   bindCreate,
   bindDevelopers,
   bindLanding,
-  bindNames,
-  bindOps,
   bindPay,
   bindProfile,
   bindReceipt,
   bindSettings,
   bindShell,
   bindStart,
-  bindStats,
   bindWallet,
   bindDocs,
   dashboard,
@@ -24,15 +21,12 @@ import {
   invoicesPage,
   landing,
   loadPayee,
-  namesPage,
   newInvoice,
-  opsPage,
   payPage,
   profilePage,
   receiptPage,
   settingsPage,
   startPage,
-  statsPage,
   walletPage,
 } from "./pages.js";
 import { aevumDeployment, apiUrl, rpcUrl, session } from "./session.js";
@@ -106,8 +100,8 @@ async function go() {
       bindDocs();
       return;
     }
-    // The Control Room, stats, and name directory are bundled but offline for
-    // the retake. Send old bookmarks home instead of into onboarding.
+    // Keep old public bookmarks from leading into onboarding now that those
+    // routes no longer exist.
     if (path === "/ops" || path === "/stats" || path === "/names") {
       location.hash = "#/";
       return;
@@ -166,28 +160,6 @@ async function go() {
     if (path === "/dashboard") {
       draw(await dashboard());
       bindCopy();
-      return;
-    }
-    // /ops, /stats, /names disconnected - to be re-fixed on project retake
-    if (false && path === "/ops") {
-      if (!session.account) {
-        location.hash = "#/start";
-        return;
-      }
-      draw(await opsPage());
-      bindOps(go);
-      return;
-    }
-    if (false && path === "/stats") {
-      await ensureMeta().catch(() => {});
-      draw(await statsPage());
-      bindStats(go);
-      return;
-    }
-    if (false && path === "/names") {
-      await ensureMeta().catch(() => {});
-      draw(await namesPage());
-      bindNames();
       return;
     }
     if (path === "/invoices/new") {
