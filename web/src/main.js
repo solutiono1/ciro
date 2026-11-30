@@ -106,18 +106,6 @@ async function go() {
       bindDocs();
       return;
     }
-    if (path === "/stats") {
-      ensureMeta().catch(() => {});
-      draw(await statsPage());
-      bindStats(go);
-      return;
-    }
-    if (path === "/names") {
-      ensureMeta().catch(() => {});
-      draw(await namesPage());
-      bindNames();
-      return;
-    }
     if (path === "/developers") {
       ensureMeta().catch(() => {});
       draw(developersPage(apiUrl(), rpcUrl()));
