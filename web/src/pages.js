@@ -144,7 +144,6 @@ function footer() {
           <a href="#/docs">Docs</a>
           <a href="#/docs">API and CLI</a>
           <a href="#/docs">Contract</a>
-          <a href="https://github.com/solutiono1/ciro/issues/new?template=pilot.yml" rel="noopener">Pilot ${icon("external", "ic-16")}</a>
         </div>
         <div class="foot-col">
           <p class="foot-title">Network</p>

@@ -32,7 +32,7 @@ The screenshots are from the live Aevum deployment (chain 44005). The transactio
 
 Ciro is built for the Aevum Builder Challenge #1 in **Invoice Payments** and **Confirmation of Payee**. The submission copy, judge test script, and checklist are in [docs/submission/DORAHACKS.md](docs/submission/DORAHACKS.md).
 
-If you invoice in stablecoins and want a testnet pilot, open a [pilot request](https://github.com/solutiono1/ciro/issues/new?template=pilot.yml). The go-to-market and pilot plan is in [docs/growth/GTM.md](docs/growth/GTM.md). No design partners or real volume yet; the plan is the next step.
+If you invoice in stablecoins and want a testnet pilot, contact the builder through the submission contact. The go-to-market and pilot plan is in [docs/growth/GTM.md](docs/growth/GTM.md). No design partners or real volume yet; the plan is the next step.
 
 ---
 
