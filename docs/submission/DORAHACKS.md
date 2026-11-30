@@ -28,7 +28,7 @@ key that can move funds.
 | Feature supplement (23s) | <https://ciro-a9s.pages.dev/media/ciro-v1-supplement.mp4> |
 | Open demo | <https://ciro-a9s.pages.dev/#/demo> |
 | MCP agent example | [examples/mcp-agent.mjs](../../examples/mcp-agent.mjs) |
-| Source | <https://github.com/solutiono1/ciro> |
+| Source | <https://github.com/solutiono1/ciro> (private) |
 | Audit | [docs/security/REVIEW.md](../security/REVIEW.md) |
 | Architecture | [docs/architecture/ARCHITECTURE.md](../architecture/ARCHITECTURE.md) |
 | v2 plan | [docs/product/V2_PLAN.md](../product/V2_PLAN.md) |
@@ -78,15 +78,15 @@ the cheap part. The missing record and the wrong-name risk are the product.
 - **Web app:** landing, onboarding, register with live name availability and
   suggestions, create invoice, public pay link, close-name refusal, exact-name
   pay, receipt, wallet, history, profile, settings, developers/docs.
-- **Control Room:** public stats at `/#/stats` (paid volume, invoice conversion,
-  registered names, new users, repeat payees, fee, faucet, API latency, live
-  chain health), a public name directory at `/#/names`, and a signed-in
-  operations console at `/#/ops` with diagnostics, safe fixes, and a support
-  bundle.
-- **HTTP API:** reads and unsigned transactions, plus `/v1/names`,
-  `/v1/names/check`, `/v1/stats`, and `/v1/diagnostics`. The invoice API holds
-  no key and no invoice database. A separate `/v1/faucet` endpoint sends fixed
-  testnet tUSD8/tQDAY from a dedicated treasury.
+- **Control Room (bundled, not public):** the stats, name directory, and
+  operations console are kept in the repo for the next build but disconnected
+  from the public site. Their endpoints require `CIRO_ADMIN_TOKEN`; without the
+  secret they return 404. The public app links to none of them.
+- **HTTP API:** reads and unsigned transactions, plus the public
+  `/v1/names/check` availability check. The invoice API holds no key and no
+  invoice database. A separate `/v1/faucet` endpoint sends fixed testnet
+  tUSD8/tQDAY from a dedicated treasury. `/v1/names`, `/v1/stats`, and
+  `/v1/diagnostics` are admin-only.
 - **CLI:** `@getciro/cli@0.1.2`, signs locally with a key file the operator owns.
 - **MCP:** `@getciro/mcp@0.1.0`, four tools (`ciro_check`,
   `ciro_prepare_invoice`, `ciro_prepare_pay`, `ciro_receipt`). It prepares; it
@@ -253,9 +253,9 @@ You do not need an account, an API key, or real money.
    `Verified on chain`.
 6. Read the same invoice at `/api/v1/invoices/<id>` and the receipt at
    `/api/v1/receipts/<id>`; there is no key.
-7. Open <https://ciro-a9s.pages.dev/#/stats> and
-   <https://ciro-a9s.pages.dev/#/names> to see the payment and the name in the
-   public Control Room.
+7. The public Control Room is intentionally offline in this build. The name
+   availability check still runs during registration, and the API metadata is
+   at `/api/v1/meta`.
 
 To create your own invoice, connect a wallet, register a name (a claimed name
 shows available suggestions), create an invoice, and open its link in a second
@@ -280,7 +280,8 @@ cd contracts && forge test
 narrated. It shows the landing page, the taken-name refusal with suggestions,
 registration, a 0.2 tUSD8 invoice, the close-name refusal, the exact-name
 payment, the verified receipt with a real transaction hash, the
-API/CLI/MCP/SDK documentation, the Control Room, and the name directory.
+API/CLI/MCP/SDK documentation, and the then-public Control Room. The Control
+Room and name directory are now bundled but disconnected from the public site.
 
 A 23-second supplement shows the post-demo v1 additions: the in-app faucet,
 Docs copy buttons, receipt CSV/print, and the disconnect that survives a reload —
@@ -289,11 +290,12 @@ Docs copy buttons, receipt CSV/print, and the disconnect that survives a reload 
 ## Team
 
 Solo builder: **Solution Kanu**. All work was developed during the build window
-(first commit 23 November 2026).
+(first commit 23 November 2026). Private contact for the organizers:
+<solutionkanu206128@gmail.com>.
 
 ## Submission checklist
 
-- [x] Public GitHub repository, opens logged out.
+- [x] GitHub repository kept private; source access on request.
 - [x] No private keys, `.env` files, or API keys in the repo or history.
 - [x] README lets a stranger run the project.
 - [x] Contract and app deployed on the official Aevum testnet, test tokens only.
@@ -334,7 +336,8 @@ Key-material note: the repository has no real keys, `.env` files, or API keys. T
 
 ## What is next
 
-The Control Room, public name directory, and operations console are live. The v2
-plan covers on-chain name uniqueness, account deletion, pause and suspension, the
-contract v2 items, the indexer, the fee, and the mainnet path:
+The Control Room, name directory, and operations console are bundled but
+disconnected from the public build; they return when the admin-only version is
+ready. The v2 plan covers on-chain name uniqueness, account deletion, pause and
+suspension, the contract v2 items, the indexer, the fee, and the mainnet path:
 [docs/product/V2_PLAN.md](../product/V2_PLAN.md).

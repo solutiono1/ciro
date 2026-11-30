@@ -10,7 +10,7 @@ let state = null;
 const cors = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, OPTIONS",
-  "access-control-allow-headers": "content-type",
+  "access-control-allow-headers": "content-type, authorization",
 };
 
 function json(body, status) {
@@ -79,6 +79,6 @@ export async function onRequest(context) {
     }
   }
 
-  const result = await handleRequest(state, method, path, body, env);
+  const result = await handleRequest(state, method, path, body, env, request.headers);
   return finish(context, request, path, started, result.status, result.body);
 }

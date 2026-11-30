@@ -183,6 +183,7 @@ async function computeStatsFresh(state, env = null) {
       new7d,
       new30d,
       repeatPayees,
+      uniquePayees: payeeCounts.size,
       uniquePayers: payers.size,
     },
     invoices: {

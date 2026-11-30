@@ -69,8 +69,23 @@ export function parseBody(text) {
 
 // Used by the Node server and the Cloudflare Pages Function. Both pass an
 // already parsed JSON object, so the core never touches a Node request.
-export async function handleRequest(state, method, path, body, env = null) {
+//
+// The Control Room, name directory, stats, and diagnostics are bundled but
+// disconnected from the public build. They require CIRO_ADMIN_TOKEN. Without
+// the secret the routes return 404, so a public deployment cannot expose them
+// by accident. Registration uses /v1/names/check, which stays public.
+const ADMIN_PATHS = new Set(["/v1/names", "/v1/stats", "/v1/diagnostics"]);
+
+function requireAdmin(env, headers) {
+  const token = env?.CIRO_ADMIN_TOKEN;
+  if (!token) throw new ApiError(404, "not_found");
+  const header = typeof headers?.get === "function" ? headers.get("authorization") : headers?.authorization;
+  if (header !== `Bearer ${token}`) throw new ApiError(401, "unauthorized");
+}
+
+export async function handleRequest(state, method, path, body, env = null, headers = null) {
   try {
+    if (ADMIN_PATHS.has(path)) requireAdmin(env, headers);
     return await dispatch(method, path, state, body, env);
   } catch (err) {
     if (err instanceof ApiError) {

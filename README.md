@@ -20,11 +20,11 @@ Live on QDay Aevum testnet (chain 44005) · Ciro `0x4AceB37ecAce160B436311146002
 
 ## Demo
 
-[Watch the 1:51.6 narrated walkthrough on YouTube](https://youtu.be/8hHvHefByuo). It shows the taken-name refusal with suggestions, the 0.2 tUSD8 payment, the on-chain receipt, the developers page, the Control Room, and the name directory. The landing loops the backed app-flow cut, muted. A 23-second supplement covers the in-app faucet, copy buttons, receipt CSV/print, and disconnect: [ciro-v1-supplement.mp4](https://ciro-a9s.pages.dev/media/ciro-v1-supplement.mp4).
+[Watch the 1:51.6 narrated walkthrough on YouTube](https://youtu.be/8hHvHefByuo). It shows the taken-name refusal with suggestions, the 0.2 tUSD8 payment, the on-chain receipt, the developers page, and the then-public Control Room. The landing loops the backed app-flow cut, muted. A 23-second supplement covers the in-app faucet, copy buttons, receipt CSV/print, and disconnect: [ciro-v1-supplement.mp4](https://ciro-a9s.pages.dev/media/ciro-v1-supplement.mp4).
 
 Try the open demo: [ciro-a9s.pages.dev/#/demo](https://ciro-a9s.pages.dev/#/demo). The link follows the newest open 0.2 tUSD8 demo invoice.
 
-The [Control Room](https://ciro-a9s.pages.dev/#/stats) shows paid volume, invoice conversion, registered names, faucet state, API latency, and live chain health. The [name directory](https://ciro-a9s.pages.dev/#/names) shows the current registered names; build-period test rows are hidden. Signed-in operators get the [operations console](https://ciro-a9s.pages.dev/#/ops) for diagnostics and safe fixes.
+The Control Room, name directory, and operations console are bundled in the repo but disconnected from the public site for the retake. Their API routes require `CIRO_ADMIN_TOKEN`; without the secret they return 404.
 
 The screenshots are from the live Aevum deployment (chain 44005). The transactions in the proof table are from it.
 
@@ -249,6 +249,7 @@ Ops runbook: [docs/operations/FAUCET.md](docs/operations/FAUCET.md).
 | API | `CIRO_START_BLOCK` | First block scanned for events. Defaults to `0`; set it to the deploy block on a long chain. |
 | API | `CIRO_EXPLORER_URL` | Optional Blockscout URL. When set, receipts, names, and stats use the explorer's indexed logs instead of one RPC call per 1,000 blocks. |
 | API | `CIRO_STATS` | Optional Cloudflare KV binding. Stores short-lived request metadata (path, status, latency, error code) for the Control Room. It never stores invoice data; the API works without it. |
+| API | `CIRO_ADMIN_TOKEN` | Optional secret. Enables the bundled admin routes (`/v1/names`, `/v1/stats`, `/v1/diagnostics`) with `Authorization: Bearer <token>`. Without it those routes return 404. |
 | API | `PORT` | HTTP port. Defaults to `8787`. |
 | API | `HOST` | Bind address. Defaults to `127.0.0.1`; the container sets `0.0.0.0`. |
 | Web | `VITE_API_URL` | API base URL baked into the build. |

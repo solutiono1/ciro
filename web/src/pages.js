@@ -104,8 +104,6 @@ function publicBar(withApp, minimal = false) {
     : `<nav class="pub-nav" aria-label="Site">
         <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
-        // <a href="#/names">Names</a>
-//        <a href="#/stats">Stats</a> // Disconnected on 2026-11-26 for project retake
         <a href="#/docs">Docs</a>
       </nav>`;
   return `<header class="pub-bar">
@@ -140,12 +138,6 @@ function footer() {
           <a href="#/start">Open app</a>
           <button type="button" data-scroll="how">How it works</button>
           <button type="button" data-scroll="faq">FAQ</button>
-        </div>
-        <div class="foot-col">
-          <p class="foot-title">Control Room</p>
-          <a href="#/stats">Stats</a>
-          <a href="#/names">Names</a>
-          <a href="#/docs">API health</a>
         </div>
         <div class="foot-col">
           <p class="foot-title">Build</p>
@@ -191,9 +183,6 @@ function sheet() {
       <a href="#/wallet">${icon("wallet")}Wallet</a>
       <a href="#/profile">${icon("profile")}Profile</a>
       <a href="#/settings">${icon("settings")}Settings</a>
-      // <a href="#/ops">${icon("chart")}Control Room</a> // Disconnected on 2026-11-26 for project retake
-      // <a href="#/stats">${icon("chart")}Public stats</a> // Disconnected on 2026-11-26 for project retake
-//        <a href="#/names">${icon("profile")}Names</a> // Disconnected on 2026-11-26 for project retake
       <a href="#/developers">${icon("developers")}Developers</a>
       <button type="button" id="sheet-faucet">${icon("droplet")}<span>Get test tUSD8</span></button>
       <button class="close" type="button" data-close-sheet>${icon("close")}Close</button>
@@ -2100,6 +2089,7 @@ export async function statsPage() {
             <div class="fact-row"><dt>Legacy test addresses</dt><dd>${users.legacy ?? 0}</dd></div>
             <div class="fact-row"><dt>New in 7 days</dt><dd>${users.new7d}</dd></div>
             <div class="fact-row"><dt>New in 30 days</dt><dd>${users.new30d}</dd></div>
+            <div class="fact-row"><dt>Unique payees</dt><dd>${users.uniquePayees ?? users.repeatPayees}</dd></div>
             <div class="fact-row"><dt>Repeat payees</dt><dd>${users.repeatPayees}</dd></div>
             <div class="fact-row"><dt>Unique payers</dt><dd>${users.uniquePayers}</dd></div>
             <div class="fact-row"><dt>Fee revenue</dt><dd>${inv.feeDisplay} tUSD8</dd></div>

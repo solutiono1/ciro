@@ -3,6 +3,7 @@ import test from "node:test";
 import { sendUnsigned, startFixture } from "../support/fixture.js";
 
 const DUE = BigInt(Math.floor(Date.now() / 1000) + 14 * 24 * 60 * 60);
+const ADMIN = { authorization: "Bearer test-admin" };
 
 test("the directory keeps one current owner per folded name", async (t) => {
   const fx = await startFixture();
@@ -32,7 +33,7 @@ test("the directory keeps one current owner per folded name", async (t) => {
   assert.equal(res.json.error, "name_taken");
   assert.ok(res.json.suggestions.length > 0);
 
-  res = await fx.api("GET", "/v1/names");
+  res = await fx.api("GET", "/v1/names", undefined, ADMIN);
   assert.equal(res.status, 200, JSON.stringify(res.json));
   assert.equal(res.json.total, 1);
   assert.equal(res.json.names[0].name, "Elena Rossi");
@@ -60,7 +61,7 @@ test("stats and diagnostics read the chain without a database", async (t) => {
   await sendUnsigned(fx.signer(2), fx.publicClient, res.json.approvals[0]);
   await sendUnsigned(fx.signer(2), fx.publicClient, res.json);
 
-  res = await fx.api("GET", "/v1/stats");
+  res = await fx.api("GET", "/v1/stats", undefined, ADMIN);
   assert.equal(res.status, 200, JSON.stringify(res.json));
   assert.equal(res.json.users.total, 1);
   assert.equal(res.json.invoices.total, 1);
@@ -70,12 +71,13 @@ test("stats and diagnostics read the chain without a database", async (t) => {
   assert.equal(res.json.invoices.paidVolume, "200000");
   assert.equal(res.json.invoices.paidVolumeDisplay, "0.200000");
   assert.equal(res.json.invoices.fee, "0");
+  assert.equal(res.json.users.uniquePayees, 1);
   assert.equal(res.json.recent.payments.length, 1);
   assert.equal(res.json.recent.payments[0].payer, payer);
   assert.equal(res.json.faucet.configured, false);
   assert.equal(res.json.api.configured, false);
 
-  res = await fx.api("GET", "/v1/diagnostics");
+  res = await fx.api("GET", "/v1/diagnostics", undefined, ADMIN);
   assert.equal(res.status, 200, JSON.stringify(res.json));
   const byId = Object.fromEntries(res.json.checks.map((check) => [check.id, check]));
   assert.equal(byId.rpc.level, "ok");
@@ -85,4 +87,20 @@ test("stats and diagnostics read the chain without a database", async (t) => {
   assert.equal(byId.explorer.level, "warn");
   assert.equal(res.json.overall, "warn");
   assert.equal(res.json.config.chainId, 31337);
+});
+
+test("the bundled Control Room endpoints need the admin token", async (t) => {
+  const fx = await startFixture();
+  t.after(() => fx.stop());
+
+  for (const path of ["/v1/names", "/v1/stats", "/v1/diagnostics"]) {
+    const res = await fx.api("GET", path);
+    assert.equal(res.status, 401, `${path} without a token`);
+    assert.equal(res.json.error, "unauthorized");
+  }
+
+  // Registration still needs the public availability check.
+  const check = await fx.api("POST", "/v1/names/check", { name: "Elena Rossi" });
+  assert.equal(check.status, 200);
+  assert.equal(check.json.available, true);
 });

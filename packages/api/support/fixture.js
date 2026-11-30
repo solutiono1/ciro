@@ -121,7 +121,7 @@ async function bootFixture(rpcUrl, anvil) {
   const token = await deploy(deployer, publicClient, "MockUSD8.sol/MockUSD8.json", []);
   const ciro = await deploy(deployer, publicClient, "Ciro.sol/Ciro.json", [token, accounts[3].address, 0]);
 
-  const api = createApi({ rpcUrl, address: ciro, chainId: 31337, startBlock: 0n });
+  const api = createApi({ rpcUrl, address: ciro, chainId: 31337, startBlock: 0n }, { CIRO_ADMIN_TOKEN: "test-admin" });
   const wantedApiPort = process.env.CIRO_FIXTURE_API_PORT ? Number(process.env.CIRO_FIXTURE_API_PORT) : 0;
   await new Promise((resolve) => api.listen(wantedApiPort, "127.0.0.1", resolve));
   const apiAddress = api.address();
@@ -137,10 +137,14 @@ async function bootFixture(rpcUrl, anvil) {
     ciro,
     keys: ANVIL_KEYS,
     accounts,
-    async api(method, pathname, body) {
+    async api(method, pathname, body, extraHeaders = null) {
+      const headers = {
+        ...(body ? { "content-type": "application/json" } : {}),
+        ...(extraHeaders || {}),
+      };
       const response = await fetch(`${apiUrl}${pathname}`, {
         method,
-        headers: body ? { "content-type": "application/json" } : undefined,
+        headers: Object.keys(headers).length ? headers : undefined,
         body: body ? JSON.stringify(body) : undefined,
       });
       const json = await response.json();
