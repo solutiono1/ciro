@@ -2079,6 +2079,7 @@ export async function statsPage() {
             <div class="fact-row"><dt>Past due</dt><dd>${inv.pastDue}</dd></div>
             <div class="fact-row"><dt>Median time to pay</dt><dd>${duration(inv.medianSecondsToPay)}</dd></div>
             <div class="fact-row"><dt>Average time to pay</dt><dd>${duration(inv.avgSecondsToPay)}</dd></div>
+            <div class="fact-row"><dt>Take rate</dt><dd>${(Number(inv.takeRateBps || 0) / 100).toFixed(2)}%</dd></div>
           </dl>
         </div>
         <div class="card card-pad">
