@@ -75,14 +75,19 @@ export async function refreshWallet() {
     session.payee = null;
     return;
   }
-  const accounts = await ethereum.request({ method: "eth_accounts" });
+  // These are independent wallet-provider reads. Keeping them in one round
+  // trip avoids making every in-app navigation wait for the second request.
+  const [accounts, chainId] = await Promise.all([
+    ethereum.request({ method: "eth_accounts" }),
+    ethereum.request({ method: "eth_chainId" }),
+  ]);
   session.account = accounts[0] ? getAddress(accounts[0]) : null;
   if (!session.account) {
     session.chainId = null;
     session.payee = null;
     return;
   }
-  session.chainId = Number(await ethereum.request({ method: "eth_chainId" }));
+  session.chainId = Number(chainId);
   bindWalletEvents(ethereum);
 }
 
