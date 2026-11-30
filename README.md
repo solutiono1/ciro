@@ -285,7 +285,7 @@ The close-name refusal is shown in the demo and covered by `CiroAudit.t.sol`; a 
 
 - tUSD8 has 6 decimals. The API and web format base units with that assumption.
 - Name folding is ASCII-only. Characters outside `a-z`, `0-9`, and spaces are dropped before matching. The app and API reject non-ASCII registrations; a direct contract call can still make one, and the app will not pay it.
-- A name is a confirmation check. The app keeps one current owner per folded name and refuses a duplicate registration with suggestions. The v1 contract stores a name per address but cannot enforce global uniqueness, so a direct contract call can still duplicate one; v2 moves the rule into the contract. The pay page and receipt always show the payee address.
+- A name is a confirmation check. The app keeps one current owner per folded name for new registrations and refuses a duplicate with suggestions. The v1 contract stores a name per address but cannot enforce global uniqueness, so a direct contract call can still duplicate one; build-period duplicates already on chain stay there but are hidden from the directory. v2 moves the rule into the contract. The pay page and receipt always show the payee address.
 - Only a registered payee can create an invoice, so a payment always goes to a name registered on Ciro. The pay page checks the name snapshot stored on that invoice.
 - The allowance cap limits `payFromAllowance`. A spender can always pay with `pay` from its own wallet, so the cap is a budget control, not a hard wallet limit.
 - There is no cancel or void in v1. An invoice stays payable until its due time; use a short due date for a typo. v2 adds payee-only cancel/void.

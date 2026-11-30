@@ -53,9 +53,11 @@ the cheap part. The missing record and the wrong-name risk are the product.
 
 1. The payee registers a name against their address. Capitals and extra spaces
    still match, because the contract folds the name before hashing it. The app
-   keeps one current owner per folded name: a claimed name is refused with
-   available suggestions. The v1 contract stores a name per address but cannot
-   enforce global uniqueness; v2 moves the rule on chain.
+   keeps one current owner per folded name for new registrations: a claimed name
+   is refused with available suggestions. The v1 contract stores a name per
+   address but cannot enforce global uniqueness, so build-period duplicates
+   already on chain stay there (hidden from the directory) and a direct contract
+   call can still duplicate one; v2 moves the rule on chain.
 2. The payee creates an invoice with an amount, reference, due time, and network.
    The name, amount, due time, and network are locked on the invoice. Only a
    registered payee can create one, so every payment goes to a name registered
