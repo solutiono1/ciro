@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 — Retake audit fixes
+
+- Removed the public Control Room, name-directory, and operations routes, along with their API endpoints and telemetry backend.
+- Removed the literal `//` comment text that was leaking into the public nav and sheet, and deleted the related footer links.
+- Updated the submission and README to match the removed public surfaces, the private repository, the team contact, and the build-period duplicate names that remain on chain.
+- Removed the public GitHub issue links that stopped working when the source went private.
+- Untracked the local demo recording scripts; the final video remains the deliverable.
+- Verified the web test suite and the public demo routing.
+
 ## 2026-11-26 — In-app faucet, copy buttons, and safer sessions
 
 - Added a separate `/v1/faucet` endpoint and in-app buttons: **0.2 tUSD8 + 0.01 tQDAY** from a dedicated testnet treasury, with a 24-hour per-address claim history and a two-minute global throttle. No redirect and no mainnet-ETH check. The invoice API remains keyless; the faucet has a dated audit addendum.

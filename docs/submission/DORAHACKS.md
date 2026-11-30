@@ -24,11 +24,11 @@ key that can move funds.
 | App | <https://ciro-a9s.pages.dev> |
 | API | <https://ciro-a9s.pages.dev/api/v1/meta> |
 | Contract | [`0x4AceB37ecAce160B4363111460020c2d088C529C`](https://explorer-test.qday.info/address/0x4AceB37ecAce160B4363111460020c2d088C529C?tab=contract) |
-| Demo video | <https://ciro-a9s.pages.dev/media/ciro-demo-final.mp4> |
+| Demo video | <https://youtu.be/8hHvHefByuo> |
 | Feature supplement (23s) | <https://ciro-a9s.pages.dev/media/ciro-v1-supplement.mp4> |
 | Open demo | <https://ciro-a9s.pages.dev/#/demo> |
 | MCP agent example | [examples/mcp-agent.mjs](../../examples/mcp-agent.mjs) |
-| Source | <https://github.com/solutiono1/ciro> |
+| Source | <https://github.com/solutiono1/ciro> (private) |
 | Audit | [docs/security/REVIEW.md](../security/REVIEW.md) |
 | Architecture | [docs/architecture/ARCHITECTURE.md](../architecture/ARCHITECTURE.md) |
 | v2 plan | [docs/product/V2_PLAN.md](../product/V2_PLAN.md) |
@@ -53,9 +53,11 @@ the cheap part. The missing record and the wrong-name risk are the product.
 
 1. The payee registers a name against their address. Capitals and extra spaces
    still match, because the contract folds the name before hashing it. The app
-   keeps one current owner per folded name: a claimed name is refused with
-   available suggestions. The v1 contract stores a name per address but cannot
-   enforce global uniqueness; v2 moves the rule on chain.
+   keeps one current owner per folded name for new registrations: a claimed name
+   is refused with available suggestions. The v1 contract stores a name per
+   address but cannot enforce global uniqueness, so build-period duplicates
+   already on chain stay there (hidden from the directory) and a direct contract
+   call can still duplicate one; v2 moves the rule on chain.
 2. The payee creates an invoice with an amount, reference, due time, and network.
    The name, amount, due time, and network are locked on the invoice. Only a
    registered payee can create one, so every payment goes to a name registered
@@ -78,15 +80,10 @@ the cheap part. The missing record and the wrong-name risk are the product.
 - **Web app:** landing, onboarding, register with live name availability and
   suggestions, create invoice, public pay link, close-name refusal, exact-name
   pay, receipt, wallet, history, profile, settings, developers/docs.
-- **Control Room:** public stats at `/#/stats` (paid volume, invoice conversion,
-  registered names, new users, repeat payees, fee, faucet, API latency, live
-  chain health), a public name directory at `/#/names`, and a signed-in
-  operations console at `/#/ops` with diagnostics, safe fixes, and a support
-  bundle.
-- **HTTP API:** reads and unsigned transactions, plus `/v1/names`,
-  `/v1/names/check`, `/v1/stats`, and `/v1/diagnostics`. The invoice API holds
-  no key and no invoice database. A separate `/v1/faucet` endpoint sends fixed
-  testnet tUSD8/tQDAY from a dedicated treasury.
+- **HTTP API:** reads and unsigned transactions, plus the public
+  `/v1/names/check` availability check. The invoice API holds no key and no
+  invoice database. A separate `/v1/faucet` endpoint sends fixed testnet
+  tUSD8/tQDAY from a dedicated treasury.
 - **CLI:** `@getciro/cli@0.1.2`, signs locally with a key file the operator owns.
 - **MCP:** `@getciro/mcp@0.1.0`, four tools (`ciro_check`,
   `ciro_prepare_invoice`, `ciro_prepare_pay`, `ciro_receipt`). It prepares; it
@@ -253,9 +250,8 @@ You do not need an account, an API key, or real money.
    `Verified on chain`.
 6. Read the same invoice at `/api/v1/invoices/<id>` and the receipt at
    `/api/v1/receipts/<id>`; there is no key.
-7. Open <https://ciro-a9s.pages.dev/#/stats> and
-   <https://ciro-a9s.pages.dev/#/names> to see the payment and the name in the
-   public Control Room.
+7. The name availability check runs during registration, and the API metadata
+   is at `/api/v1/meta`.
 
 To create your own invoice, connect a wallet, register a name (a claimed name
 shows available suggestions), create an invoice, and open its link in a second
@@ -280,7 +276,8 @@ cd contracts && forge test
 narrated. It shows the landing page, the taken-name refusal with suggestions,
 registration, a 0.2 tUSD8 invoice, the close-name refusal, the exact-name
 payment, the verified receipt with a real transaction hash, the
-API/CLI/MCP/SDK documentation, the Control Room, and the name directory.
+API/CLI/MCP/SDK documentation, and the then-public Control Room. The Control
+Room and name directory are now bundled but disconnected from the public site.
 
 A 23-second supplement shows the post-demo v1 additions: the in-app faucet,
 Docs copy buttons, receipt CSV/print, and the disconnect that survives a reload —
@@ -289,11 +286,12 @@ Docs copy buttons, receipt CSV/print, and the disconnect that survives a reload 
 ## Team
 
 Solo builder: **Solution Kanu**. All work was developed during the build window
-(first commit 23 November 2026).
+(first commit 23 November 2026). Private contact for the organizers:
+<solutionkanu206128@gmail.com>.
 
 ## Submission checklist
 
-- [x] Public GitHub repository, opens logged out.
+- [x] GitHub repository kept private; source access on request.
 - [x] No private keys, `.env` files, or API keys in the repo or history.
 - [x] README lets a stranger run the project.
 - [x] Contract and app deployed on the official Aevum testnet, test tokens only.
@@ -334,7 +332,6 @@ Key-material note: the repository has no real keys, `.env` files, or API keys. T
 
 ## What is next
 
-The Control Room, public name directory, and operations console are live. The v2
-plan covers on-chain name uniqueness, account deletion, pause and suspension, the
-contract v2 items, the indexer, the fee, and the mainnet path:
+The v2 plan covers on-chain name uniqueness, account deletion, pause and
+suspension, the contract v2 items, the indexer, the fee, and the mainnet path:
 [docs/product/V2_PLAN.md](../product/V2_PLAN.md).

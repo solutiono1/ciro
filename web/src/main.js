@@ -100,6 +100,12 @@ async function go() {
       bindDocs();
       return;
     }
+    // Keep old public bookmarks from leading into onboarding now that those
+    // routes no longer exist.
+    if (path === "/ops" || path === "/stats" || path === "/names") {
+      location.hash = "#/";
+      return;
+    }
     if (path === "/developers") {
       ensureMeta().catch(() => {});
       draw(developersPage(apiUrl(), rpcUrl()));
