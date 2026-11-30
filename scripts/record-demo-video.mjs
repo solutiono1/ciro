@@ -13,7 +13,7 @@
 //
 // The site is the live original at https://ciro-a9s.pages.dev. The recording is
 // silent and contains a real cursor, a taken-name refusal, a close-name
-// refusal, an exact payment, the on-chain receipt, and the Control Room.
+// refusal, an exact payment, and the on-chain receipt.
 // No AI video, no generated UI.
 
 import { execFileSync } from "node:child_process";
@@ -383,13 +383,6 @@ try {
   await goto(`${origin}/#/developers`);
   await page.getByRole("heading", { name: "Build on Ciro" }).waitFor();
   await page.getByText("@getciro/sdk").first().scrollIntoViewIfNeeded();
-  await sleep(2200);
-  await goto(`${origin}/#/stats`);
-  await page.getByRole("heading", { name: "The state of Ciro." }).waitFor();
-  await page.getByRole("heading", { name: "Live health" }).scrollIntoViewIfNeeded();
-  await sleep(2600);
-  await goto(`${origin}/#/names`);
-  await page.getByRole("heading", { name: "Names registered on Ciro." }).waitFor();
   await sleep(2200);
   await holdTo(28);
 } finally {

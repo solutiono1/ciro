@@ -40,8 +40,7 @@ build when the edge is slow. The API and chain stay live either way:
   **Elena Rossi**, creates a **0.2 tUSD8** invoice, switches to the payer, types
   the close name **Elena Rossa** and shows no pay button, then types the exact
   name, pays, and opens the verified receipt.
-- The final scene shows the public developers page, the Control Room stats, and
-  the public name directory.
+- The final scene shows the public developers page.
 
 Outputs:
 

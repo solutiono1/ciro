@@ -140,6 +140,6 @@ is enough for a first reply.
 
 ## Related
 
-- [v2 plan](../product/V2_PLAN.md) — Control Room, account deletion,
+- [v2 plan](../product/V2_PLAN.md) — account deletion,
   pause/suspension, and the growth backlog.
 - [Submission copy](../submission/DORAHACKS.md) — judge-facing overview.

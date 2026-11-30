@@ -21,8 +21,7 @@ import {
   txBody,
 } from "./chain.js";
 import { ApiError } from "./errors.js";
-import { computeDiagnostics, computeStats } from "./insights.js";
-import { checkName, nameList } from "./names.js";
+import { checkName } from "./names.js";
 import { isoFromSeconds } from "./summary.js";
 import { feeOf, formatFee, formatUnits, parseBaseUnits } from "../../shared/src/money.js";
 import { isEmptyName } from "../../shared/src/normalize.js";
@@ -90,10 +89,7 @@ async function dispatch(method, path, state, body, env) {
   const payee = path.match(/^\/v1\/payees\/(0x[0-9a-fA-F]{40})$/);
 
   if (method === "GET" && path === "/v1/meta") return { status: 200, body: await publicMeta(state) };
-  if (method === "GET" && path === "/v1/names") return { status: 200, body: await nameList(state) };
   if (method === "POST" && path === "/v1/names/check") return postNameCheck(state, body);
-  if (method === "GET" && path === "/v1/stats") return { status: 200, body: await computeStats(state, env) };
-  if (method === "GET" && path === "/v1/diagnostics") return { status: 200, body: await computeDiagnostics(state, env) };
   if (method === "GET" && invoice) return getOneInvoice(state, parseId(invoice[1]));
   if (method === "POST" && invoiceCheck) return postInvoiceCheck(state, parseId(invoiceCheck[1]), body);
   if (method === "GET" && receipt) return getReceipt(state, parseId(receipt[1]));

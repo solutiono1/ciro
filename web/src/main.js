@@ -5,15 +5,12 @@ import {
   bindCreate,
   bindDevelopers,
   bindLanding,
-  bindNames,
-  bindOps,
   bindPay,
   bindProfile,
   bindReceipt,
   bindSettings,
   bindShell,
   bindStart,
-  bindStats,
   bindWallet,
   bindDocs,
   dashboard,
@@ -24,15 +21,12 @@ import {
   invoicesPage,
   landing,
   loadPayee,
-  namesPage,
   newInvoice,
-  opsPage,
   payPage,
   profilePage,
   receiptPage,
   settingsPage,
   startPage,
-  statsPage,
   walletPage,
 } from "./pages.js";
 import { aevumDeployment, apiUrl, rpcUrl, session } from "./session.js";
@@ -106,18 +100,6 @@ async function go() {
       bindDocs();
       return;
     }
-    if (path === "/stats") {
-      ensureMeta().catch(() => {});
-      draw(await statsPage());
-      bindStats(go);
-      return;
-    }
-    if (path === "/names") {
-      ensureMeta().catch(() => {});
-      draw(await namesPage());
-      bindNames();
-      return;
-    }
     if (path === "/developers") {
       ensureMeta().catch(() => {});
       draw(developersPage(apiUrl(), rpcUrl()));
@@ -172,28 +154,6 @@ async function go() {
     if (path === "/dashboard") {
       draw(await dashboard());
       bindCopy();
-      return;
-    }
-    // /ops, /stats, /names disconnected - to be re-fixed on project retake
-    if (false && path === "/ops") {
-      if (!session.account) {
-        location.hash = "#/start";
-        return;
-      }
-      draw(await opsPage());
-      bindOps(go);
-      return;
-    }
-    if (false && path === "/stats") {
-      await ensureMeta().catch(() => {});
-      draw(await statsPage());
-      bindStats(go);
-      return;
-    }
-    if (false && path === "/names") {
-      await ensureMeta().catch(() => {});
-      draw(await namesPage());
-      bindNames();
       return;
     }
     if (path === "/invoices/new") {
