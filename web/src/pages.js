@@ -3,7 +3,7 @@ import { ciroAbi } from "../../packages/api/src/abi.js";
 import { api } from "./api.js";
 import { esc, feeLine, feeOf, foldedText, formatFee, formatUnits, parseHuman, receiptCsv, shortAddress, shortHash, when } from "./format.js";
 import { FAUCET_TREASURY, faucetEmptyHtml } from "./faucet-fallback.js";
-import { browserTimeZone, greetingForHour, localTimeLabel } from "./local-time.js";
+import { greetingForHour } from "./local-time.js";
 import { payDecision } from "./pay-state.js";
 import {
   apiUrl,
@@ -1121,13 +1121,9 @@ export function bindStart(go) {
 /* Signed in */
 
 function dashboardWelcome() {
-  const now = new Date();
   const name = session.payee?.registered ? session.payee.name : "there";
-  const timeZone = browserTimeZone();
   return `<div class="page-head dashboard-welcome">
-    <p class="bracket">[ Your local time ]</p>
-    <h2 class="h2">${esc(greetingForHour(now.getHours()))}, ${esc(name)}.</h2>
-    <p class="lede">It’s ${esc(localTimeLabel(now, timeZone))} in ${esc(timeZone)}.</p>
+    <h2 class="h2">${esc(greetingForHour(new Date().getHours()))}, ${esc(name)}.</h2>
   </div>`;
 }
 
