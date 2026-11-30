@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-30 — Retake audit fixes
+
+- Closed the public Control Room leak: `/v1/names`, `/v1/stats`, and `/v1/diagnostics` now require `CIRO_ADMIN_TOKEN`; without the secret they return 404. The app routes redirect home and the admin pages are tree-shaken from the public bundle.
+- Removed the literal `//` comment text that was leaking into the public nav and sheet, and deleted the dead Control Room footer column.
+- Fixed the stats payload to expose unique payees and added the take rate to the bundled stats view.
+- Updated the submission and README to match the disconnected Control Room, the private repository, the team contact, and the build-period duplicate names that remain on chain.
+- Removed the public GitHub issue links that stopped working when the source went private.
+- Untracked the local demo recording scripts; the final video remains the deliverable.
+- Verified 37 Node tests, 20 Foundry tests, the live API split, and the live `#/demo`, `#/stats`, `#/names`, and `#/ops` routing.
+
 ## 2026-11-26 — In-app faucet, copy buttons, and safer sessions
 
 - Added a separate `/v1/faucet` endpoint and in-app buttons: **0.2 tUSD8 + 0.01 tQDAY** from a dedicated testnet treasury, with a 24-hour per-address claim history and a two-minute global throttle. No redirect and no mainnet-ETH check. The invoice API remains keyless; the faucet has a dated audit addendum.
