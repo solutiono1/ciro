@@ -523,10 +523,17 @@ export function landing() {
       ${lookup()}
       <section class="section" aria-labelledby="closing-title">
         <div class="card closing-card">
-          <p class="bracket">[ Testnet ]</p>
-          <h2 class="h1" id="closing-title">Try the full loop on Aevum testnet.</h2>
-          <p class="lede">Register a name, send an invoice, and pay it with testnet tUSD8.</p>
-          <div class="actions"><a class="btn btn-primary btn-lg" href="#/start"><span>Open the app</span>${arrow()}</a></div>
+          <div class="closing-card-media" aria-hidden="true">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="/media/aevum-clouds.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="closing-card-content">
+            <p class="bracket">[ Testnet ]</p>
+            <h2 class="h1" id="closing-title">Try the full loop on Aevum testnet.</h2>
+            <p class="lede">Register a name, send an invoice, and pay it with testnet tUSD8.</p>
+            <div class="actions"><a class="btn btn-primary btn-lg" href="#/start"><span>Open the app</span>${arrow()}</a></div>
+          </div>
         </div>
       </section>
     </main>
