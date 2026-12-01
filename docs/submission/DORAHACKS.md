@@ -28,7 +28,7 @@ key that can move funds.
 | Feature supplement (23s) | <https://ciro-a9s.pages.dev/media/ciro-v1-supplement.mp4> |
 | Open demo | <https://ciro-a9s.pages.dev/#/demo> |
 | MCP agent example | [examples/mcp-agent.mjs](../../examples/mcp-agent.mjs) |
-| Source | <https://github.com/solutiono1/ciro> (private) |
+| Source | <https://github.com/solutiono1/ciro> |
 | Audit | [docs/security/REVIEW.md](../security/REVIEW.md) |
 | Architecture | [docs/architecture/ARCHITECTURE.md](../architecture/ARCHITECTURE.md) |
 | v2 plan | [docs/product/V2_PLAN.md](../product/V2_PLAN.md) |
@@ -277,7 +277,7 @@ narrated. It shows the landing page, the taken-name refusal with suggestions,
 registration, a 0.2 tUSD8 invoice, the close-name refusal, the exact-name
 payment, the verified receipt with a real transaction hash, the
 API/CLI/MCP/SDK documentation, and the then-public Control Room. The Control
-Room and name directory are now bundled but disconnected from the public site.
+Room and name directory were removed from the public build.
 
 A 23-second supplement shows the post-demo v1 additions: the in-app faucet,
 Docs copy buttons, receipt CSV/print, and the disconnect that survives a reload —
@@ -286,12 +286,12 @@ Docs copy buttons, receipt CSV/print, and the disconnect that survives a reload 
 ## Team
 
 Solo builder: **Solution Kanu**. All work was developed during the build window
-(first commit 23 November 2026). Private contact for the organizers:
-<solutionkanu206128@gmail.com>.
+(first commit 23 November 2026). Private contact details are in the DoraHacks
+submission form.
 
 ## Submission checklist
 
-- [x] GitHub repository kept private; source access on request.
+- [x] Public GitHub repository, opens logged out.
 - [x] No private keys, `.env` files, or API keys in the repo or history.
 - [x] README lets a stranger run the project.
 - [x] Contract and app deployed on the official Aevum testnet, test tokens only.

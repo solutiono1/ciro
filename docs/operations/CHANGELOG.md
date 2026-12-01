@@ -2,10 +2,12 @@
 
 ## 2026-11-30 — Retake audit fixes
 
+## 2026-11-30 — Retake audit fixes
+
 - Removed the public Control Room, name-directory, and operations routes, along with their API endpoints and telemetry backend.
 - Removed the literal `//` comment text that was leaking into the public nav and sheet, and deleted the related footer links.
-- Updated the submission and README to match the removed public surfaces, the private repository, the team contact, and the build-period duplicate names that remain on chain.
-- Removed the public GitHub issue links that stopped working when the source went private.
+- Updated the submission and README to match the removed public surfaces, the public source, the team contact, and the build-period duplicate names that remain on chain.
+- Kept the public GitHub issue and pilot links aligned with the repository's public visibility.
 - Untracked the local demo recording scripts; the final video remains the deliverable.
 - Verified the web test suite and the public demo routing.
 
