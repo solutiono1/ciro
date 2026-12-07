@@ -17,12 +17,10 @@ contract.
 | 10 | `0xF69e6400b9c93B36d0730B3643f82fE54810498C` | 1.0 tUSD8 | Demo invoice | 2027-12-31 23:59:59 | Old 1.0 demo, superseded by invoice 11 |
 | 11 | `0xF69e6400b9c93B36d0730B3643f82fE54810498C` | 0.2 tUSD8 | Demo invoice | 2027-12-31 23:59:59 | Older 0.2 demo, fallback |
 | 12 | `0xF69e6400b9c93B36d0730B3643f82fE54810498C` | 0.2 tUSD8 | Demo invoice | 2028-12-31 23:59:59 | Older 0.2 rotation reserve |
-| 13 | `0xF69e6400b9c93B36d0730B3643f82fE54810498C` | 0.2 tUSD8 | Demo invoice | 2028-12-31 23:59:59 | Current public demo, served by `#/demo` |
+| 13 | `0xF69e6400b9c93B36d0730B3643f82fE54810498C` | 0.2 tUSD8 | Demo invoice | 2028-12-31 23:59:59 | Open demo test data, not linked |
 
-`#/demo` picks the newest open 0.2 tUSD8 invoice with reference `Demo invoice`
-and the demo payee above. It therefore serves invoice 13 while 11, 12, and 13
-are open, and falls back to 12 or 11 if 13 is paid or expires. No code change is
-needed to rotate.
+The public app no longer links the demo account. These invoices remain open test
+data; use an invoice link directly if a test needs one.
 
 Do not pay invoices 6, 9, or 10. They are kept only because v1 cannot cancel
 them. They are not linked from the site, README, or submission copy.
@@ -73,9 +71,9 @@ to the v1 contract.
 
 Migration steps:
 
-1. Keep `#/demo` on the newest open v1 invoice until v2 is live.
-2. At cut-over, point `#/demo` at a v2 demo invoice and leave the v1 invoices
-   readable as historical data.
+1. Keep the v1 test invoices readable until v2 is live.
+2. At cut-over, create a v2 test invoice and leave the v1 invoices readable as
+   historical data.
 3. Do not promise that v1 test invoices can be cancelled. They cannot.
 4. If a v1 invoice must stop being payable before its due date, the only
    on-chain option is for the payer to pay it. There is no operator override in

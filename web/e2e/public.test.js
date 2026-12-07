@@ -29,7 +29,7 @@ test("the public pages hold together at both sizes", async () => {
   page.setDefaultTimeout(20_000);
   try {
     await page.goto(`${origin}/#/`);
-    await page.getByRole("heading", { name: "An invoice that will not pay the wrong name." }).waitFor();
+    await page.getByRole("heading", { name: "An invoice that settles on its own terms." }).waitFor();
     await page.waitForFunction(() => [...document.images].every((image) => image.complete && image.naturalWidth > 0));
     assert.equal(await page.locator(".step-icon").count(), 3);
     assert.equal(await overflows(page), false);

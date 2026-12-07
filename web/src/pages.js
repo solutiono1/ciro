@@ -127,7 +127,7 @@ function footer() {
     <div class="foot-inner">
       <div class="foot-brand">
         <a class="brand" href="#/">Ciro</a>
-        <p class="foot-line">Invoices that only pay the registered name.</p>
+        <p class="foot-line">Invoices with locked terms and an on-chain receipt.</p>
       </div>
       <div class="foot-cols">
         <div class="foot-col">
@@ -152,7 +152,7 @@ function footer() {
       </div>
     </div>
     <div class="foot-base">
-      <p>Testnet funds only. No real money moves.</p>
+      <p>Testnet funds only. No mainnet funds move.</p>
       <p class="mono">Ciro</p>
     </div>
   </footer>`;
@@ -338,7 +338,7 @@ function appStage() {
 const FAQ = [
   [
     "What is Ciro?",
-    "An invoice on Aevum testnet. The payee registers a name, creates an invoice, and sends a link. The payer confirms the name and pays the exact amount.",
+    "An invoice layer for stablecoin payments on Aevum testnet. The payee creates an invoice with locked terms, the payer settles it once, and the receipt is written to the chain.",
   ],
   [
     "Why does the payer type a name?",
@@ -346,7 +346,7 @@ const FAQ = [
   ],
   [
     "What happens when the name is close?",
-    "Nothing is sent. The screen says it is close and shows no pay button. Edit the name or ask the payee.",
+    "The contract refuses the payment and nothing moves. Edit the name or ask the payee.",
   ],
   [
     "Does Ciro hold my money?",
@@ -369,7 +369,7 @@ const FAQ = [
     "The invoice closes unpaid. The pay screen shows the due time and no pay button.",
   ],
   [
-    "Is this real money?",
+    "Is this mainnet money?",
     "No. This build uses testnet tokens. Do not send funds you would miss.",
   ],
 ];
@@ -449,39 +449,39 @@ export function landing() {
       <section class="hero">
         <div class="hero-copy">
           <p class="bracket">[ Aevum testnet ]</p>
-          <h1 class="display">An invoice that will not pay the wrong name.</h1>
-          <p class="lede">The payer types the name they were told. The amount is locked, and it only moves when the name matches.</p>
+          <h1 class="display">An invoice that settles on its own terms.</h1>
+          <p class="lede">One link carries the payee, the amount, and the due date. The payer settles the invoice, and the receipt is written to the chain.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#/start"><span>Get started</span>${arrow()}</a>
+            <a class="btn btn-primary btn-lg" href="#/start"><span>Create an invoice</span>${arrow()}</a>
             <button class="btn btn-lg" type="button" data-scroll="lookup"><span>I have a link</span>${arrow()}</button>
           </div>
-          <p class="fineprint hero-note">New to Aevum? <a href="#/demo">See a live invoice</a> first.</p>
+          <p class="fineprint hero-note">New to Aevum? The app adds the network and gives you test funds.</p>
         </div>
       </section>
       ${appStage()}
       <section class="section" id="how" aria-labelledby="how-title">
         <div class="section-head">
           <p class="bracket">[ How it works ]</p>
-          <h2 class="h2" id="how-title">Three steps, one name.</h2>
+          <h2 class="h2" id="how-title">Three steps, one invoice.</h2>
         </div>
         <ol class="card steps">
           <li class="step">
             <span class="step-icon" aria-hidden="true">${icon("profile")}</span>
             <p class="bracket">01</p>
-            <h3 class="h3">Register a name</h3>
-            <p>The name you want to be paid under. It is folded, so capitals and extra spaces still match.</p>
+            <h3 class="h3">Register the payee</h3>
+            <p>The payee name is the identity the payer checks. It is folded, so capitals and extra spaces still match.</p>
           </li>
           <li class="step">
             <span class="step-icon" aria-hidden="true">${icon("invoices")}</span>
             <p class="bracket">02</p>
             <h3 class="h3">Send the invoice</h3>
-            <p>Amount, reference, due date. The network is fixed and the fee is shown before anyone signs.</p>
+            <p>Amount, reference, and due date. The terms are locked when the invoice is created.</p>
           </li>
           <li class="step">
             <span class="step-icon" aria-hidden="true">${icon("check")}</span>
             <p class="bracket">03</p>
-            <h3 class="h3">The payer confirms</h3>
-            <p>They type the name they were told. Close or unknown shows no pay button. Exact shows one.</p>
+            <h3 class="h3">The payer settles</h3>
+            <p>They see the locked terms and confirm the payee name. The invoice settles once, and the receipt goes on chain.</p>
           </li>
         </ol>
       </section>
@@ -497,13 +497,13 @@ export function landing() {
           <div class="slides-dots" data-slides-dots aria-hidden="true"></div>
         </div>
         <div class="why-copy">
-          <p class="bracket">[ Why a name ]</p>
-          <h2 class="h2" id="why-title">The name is the check, not a label.</h2>
-          <p class="lede">A wallet address is easy to copy wrong and hard to check. A registered name is something two people can agree on out loud.</p>
+          <p class="bracket">[ The check ]</p>
+          <h2 class="h2" id="why-title">The invoice carries the terms. The name confirms the payee.</h2>
+          <p class="lede">A wallet address is easy to copy wrong and hard to check. The invoice fixes the amount and the due date. The name gives the payer one thing to confirm before signing.</p>
           <dl class="why-facts">
-            <div><dt>Exact</dt><dd>The name matches the invoice. The pay button appears.</dd></div>
-            <div><dt>Close</dt><dd>The initials and word count match, and the length is within two characters. No pay button.</dd></div>
-            <div><dt>Unknown</dt><dd>Not the registered name. No pay button.</dd></div>
+            <div><dt>Exact</dt><dd>The name matches the invoice. The contract settles.</dd></div>
+            <div><dt>Close</dt><dd>The initials and word count match, and the length is within two characters. The contract refuses.</dd></div>
+            <div><dt>Unknown</dt><dd>Not the registered name. The contract refuses.</dd></div>
           </dl>
         </div>
       </section>
@@ -514,9 +514,9 @@ export function landing() {
         </div>
         <dl class="card status-grid">
           <div><dt class="h3">Non-custodial</dt><dd>Your wallet signs. Ciro holds no key and no funds.</dd></div>
-          <div><dt class="h3">Exact name</dt><dd>The contract pays only the name registered on the invoice.</dd></div>
-          <div><dt class="h3">Exact amount</dt><dd>The invoice locks the amount, and the payer cannot change it.</dd></div>
-          <div><dt class="h3">Testnet</dt><dd>tUSD8 on Aevum testnet, fee zero. No real money moves.</dd></div>
+          <div><dt class="h3">Locked terms</dt><dd>The invoice fixes the payee, the amount, and the due date.</dd></div>
+          <div><dt class="h3">On-chain receipt</dt><dd>Every payment leaves an event and a transaction hash both sides can read.</dd></div>
+          <div><dt class="h3">Testnet</dt><dd>tUSD8 on Aevum testnet, fee zero. Test tokens only.</dd></div>
         </dl>
       </section>
       ${faq()}
@@ -841,10 +841,10 @@ function onboardingHelp() {
   return `<div class="card card-pad onboard-card">
     <p class="bracket">[ First time? ]</p>
     <h3 class="h3">Add Aevum and get test funds.</h3>
-    <p class="lede">You need tQDAY for gas and tUSD8 to pay. Both are free on testnet. Connect, then use Get test tUSD8 in the app. You can also look at a live invoice without a wallet.</p>
+    <p class="lede">You need tQDAY for gas and tUSD8 to pay. Both are free on testnet. Connect, then use Get test tUSD8 in the app. You can also read the docs without a wallet.</p>
     <div class="actions">
       ${walletAction}
-      <a class="btn" href="#/demo">See a live invoice ${arrow()}</a>
+      <a class="btn" href="#/docs">Read the docs ${arrow()}</a>
     </div>
     <p id="start-status" class="fineprint" role="status"></p>
   </div>`;

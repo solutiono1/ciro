@@ -22,7 +22,7 @@ Live on QDay Aevum testnet (chain 44005) · Ciro `0x4AceB37ecAce160B436311146002
 
 [Watch the narrated walkthrough](https://ciro-a9s.pages.dev/media/ciro-demo-final.mp4). It shows the taken-name refusal with suggestions, the 0.2 tUSD8 payment, the on-chain receipt, and the developers page. The landing loops the backed app-flow cut, muted. A 23-second supplement covers the in-app faucet, copy buttons, receipt CSV/print, and disconnect: [ciro-v1-supplement.mp4](https://ciro-a9s.pages.dev/media/ciro-v1-supplement.mp4).
 
-Try the open demo: [ciro-a9s.pages.dev/#/demo](https://ciro-a9s.pages.dev/#/demo). The link follows the newest open 0.2 tUSD8 demo invoice.
+Open the app: [ciro-a9s.pages.dev](https://ciro-a9s.pages.dev). Create an invoice, or open a payment link someone sent you. There is no public demo route; the app is the product.
 
 The screenshots are from the live Aevum deployment (chain 44005). The transactions in the proof table are from it.
 

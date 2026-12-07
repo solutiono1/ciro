@@ -57,24 +57,20 @@ It is a dedicated testnet key for the faucet treasury, not the deployer key.
 The invoice API remains keyless. The security review has a dated addendum for
 this exception.
 
-## Demo invoice rotation
+## Demo invoices
 
-The public “See a live invoice” link is `#/demo`. It resolves at runtime to the
-newest **open 0.2 tUSD8** invoice whose reference is `Demo invoice` and whose
-payee is the demo account `0xF69e…498C`. Paying one demo invoice does not turn
-the onboarding link into a receipt; the route moves to the next open one.
+The public app no longer exposes a demo route. The demo invoices are open test
+data only. They are not linked from the site, README, or submission copy.
 
-There are two demo invoices, **11** and **12**, both open and both 0.2 tUSD8.
-Invoice 12 is the rotation reserve. Both expire on their due dates, so add a new
-one before the last open invoice is paid or expires:
+Invoices **11**, **12**, and **13** are open at 0.2 tUSD8 with reference `Demo
+invoice` and the demo payee `0xF69e…498C`. They expire on their due dates, so
+add a new one only if a test needs it:
 
 1. From the demo payee, create a 0.2 tUSD8 invoice with reference
    `Demo invoice` and a due date at least a year out.
-2. Do not change the web link; `#/demo` picks it up.
-3. Confirm `#/demo` in a logged-out browser lands on a pay screen, not a
-   receipt.
-4. Check the payer qualifies for the faucet (0 tUSD8) if the demo is meant to
-   be claimed and paid end to end.
+2. Keep the invoice link private unless a test needs it.
+3. Check the payer qualifies for the faucet (0 tUSD8) if the test is meant to
+   run end to end.
 
 v1 cannot cancel the old invoices; they stay open until their due dates. That is
 acceptable testnet data. See [TEST-DATA.md](TEST-DATA.md).

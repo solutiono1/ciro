@@ -130,13 +130,13 @@ test("a payer can pay the exact name and cannot pay a close one", async () => {
     await page.addInitScript({ content: boot });
     await page.goto(`${origin}/#/`);
 
-    await page.getByRole("heading", { name: "An invoice that will not pay the wrong name." }).waitFor();
+    await page.getByRole("heading", { name: "An invoice that settles on its own terms." }).waitFor();
     assert.equal(await overflows(page), false);
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await overflows(page), false);
     await page.setViewportSize({ width: 1280, height: 800 });
 
-    await page.getByRole("link", { name: "Get started" }).click();
+    await page.getByRole("link", { name: "Create an invoice" }).click();
     await page.getByRole("button", { name: "Connect" }).click();
     await page.locator("#name").fill("Elena Rossi");
     await page.getByText("Available. No one has claimed this name on Ciro.").waitFor();

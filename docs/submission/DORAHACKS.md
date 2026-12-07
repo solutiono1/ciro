@@ -26,7 +26,6 @@ key that can move funds.
 | Contract | [`0x4AceB37ecAce160B4363111460020c2d088C529C`](https://explorer-test.qday.info/address/0x4AceB37ecAce160B4363111460020c2d088C529C?tab=contract) |
 | Demo video | <https://youtu.be/8hHvHefByuo> |
 | Feature supplement (23s) | <https://ciro-a9s.pages.dev/media/ciro-v1-supplement.mp4> |
-| Open demo | <https://ciro-a9s.pages.dev/#/demo> |
 | MCP agent example | [examples/mcp-agent.mjs](../../examples/mcp-agent.mjs) |
 | Source | <https://github.com/solutiono1/ciro> |
 | Audit | [docs/security/REVIEW.md](../security/REVIEW.md) |
@@ -232,30 +231,30 @@ can only send fixed testnet amounts. Stats and the name directory read contract
 events; request telemetry is an optional Cloudflare KV binding, not an invoice
 store.
 
-## Try it in 60 seconds
+## Try it end to end
 
-You do not need an account, an API key, or real money.
+You do not need an account, an API key, or mainnet funds.
 
-1. Open the live demo: <https://ciro-a9s.pages.dev/#/demo>. It resolves to the
-   newest open **0.2 tUSD8** demo invoice for **Elena Rossi**.
-2. Connect a wallet on Aevum testnet (chain 44005). If the wallet is empty,
-   press **Get test funds**. Ciro sends **0.2 tUSD8 + 0.01 tQDAY** from its own
-   testnet treasury without leaving the site. If the treasury is empty, the page
-   links to the QDay Discord faucet first.
-3. Type **Elena Rossa**. The page says the name is close, shows no pay button,
-   and nothing moves.
-4. Type **Elena Rossi**. The Pay button appears with the locked 0.2 tUSD8 and
-   fee 0.
-5. Sign. The receipt shows the payer, payee, amount, transaction hash, and
-   `Verified on chain`.
-6. Read the same invoice at `/api/v1/invoices/<id>` and the receipt at
+1. Open <https://ciro-a9s.pages.dev>. Connect a wallet on Aevum testnet (chain
+   44005). The app adds the network if your wallet does not know it.
+2. If the wallet is empty, press **Get test funds**. Ciro sends **0.2 tUSD8 +
+   0.01 tQDAY** from its testnet treasury without leaving the site. If the
+   treasury is empty, the page links to the QDay Discord faucet first.
+3. Register a name. The name is the identity the payer checks. A claimed name
+   shows **Name unavailable** and offers free alternatives.
+4. Create an invoice with an amount, a reference, and a due date. The terms are
+   locked at creation.
+5. Copy the invoice link and open it in a second wallet. The payer sees the
+   locked payee, amount, and due date.
+6. The payer confirms the payee name and signs. The contract settles the
+   invoice once, and the receipt is written to the chain.
+7. Read the invoice at `/api/v1/invoices/<id>` and the receipt at
    `/api/v1/receipts/<id>`; there is no key.
-7. The name availability check runs during registration, and the API metadata
+8. The name availability check runs during registration, and the API metadata
    is at `/api/v1/meta`.
 
-To create your own invoice, connect a wallet, register a name (a claimed name
-shows available suggestions), create an invoice, and open its link in a second
-wallet.
+To test the refusal, open an invoice link and type a close name. The app shows
+no pay button and the contract refuses the payment. Nothing moves.
 
 ## Reproduce it
 
@@ -272,12 +271,12 @@ cd contracts && forge test
 
 ## Demo video
 
-<https://ciro-a9s.pages.dev/media/ciro-demo-final.mp4> — 1:51.6, no login,
+<https://ciro-a9s.pages.dev/media/ciro-demo-final.mp4> 1:51.6, no login,
 narrated. It shows the landing page, the taken-name refusal with suggestions,
 registration, a 0.2 tUSD8 invoice, the close-name refusal, the exact-name
-payment, the verified receipt with a real transaction hash, the
-API/CLI/MCP/SDK documentation, and the then-public Control Room. The Control
-Room and name directory were removed from the public build.
+payment, the verified receipt with a transaction hash, the API/CLI/MCP/SDK
+documentation, and the then-public Control Room. The Control Room and name
+directory were removed from the public build.
 
 A 23-second supplement shows the post-demo v1 additions: the in-app faucet,
 Docs copy buttons, receipt CSV/print, and the disconnect that survives a reload —

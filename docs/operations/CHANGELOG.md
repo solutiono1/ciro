@@ -1,8 +1,12 @@
 # Changelog
 
-## 2026-11-30 — Retake audit fixes
+## 2026-12-07 - Invoice-first positioning
 
-## 2026-11-30 — Retake audit fixes
+- Removed the public `#/demo` route and its links. The app is the product; users register, create an invoice, and open or share a payment link.
+- Repositioned the landing page around locked invoice terms and the on-chain receipt. The payee name check is presented as one control, not the whole product.
+- Updated the README, submission copy, and demo test-data notes to point at the main app instead of a demo invoice.
+
+## 2026-11-30 - Retake audit fixes
 
 - Removed the public Control Room, name-directory, and operations routes, along with their API endpoints and telemetry backend.
 - Removed the literal `//` comment text that was leaking into the public nav and sheet, and deleted the related footer links.
